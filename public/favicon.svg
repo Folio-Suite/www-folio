@@ -1,3 +1,8 @@
 <!-- SPDX-FileCopyrightText: 2026 the Folio Project -->
 <!-- SPDX-License-Identifier: MIT -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#171717"/><path fill="#fafafa" d="M18 12h31v9H28v9h18v9H28v15H18z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#241c50" stroke-width="3" stroke-linejoin="round">
+  <path fill="#9982fb" d="M3 18Q20 16 32 27Q44 16 61 18V53Q44 51 32 60Q20 51 3 53Z"/>
+  <path fill="#7ee1ef" d="M8 11Q22 11 32 21Q42 11 56 11V46Q44 45 32 54Q20 45 8 46Z"/>
+  <path fill="#ff9eaf" d="M13 5Q25 7 32 16V48Q23 39 13 38Z"/>
+  <path fill="#ffd180" d="M51 5Q39 7 32 16V48Q41 39 51 38Z"/>
+</svg>

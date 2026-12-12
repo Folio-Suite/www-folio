@@ -9,25 +9,29 @@ import publication from '../data/documentation.json'
   title="API documentation"
   description="API documentation for Folio Suite frameworks, including UndoKit."
 >
-  <section class="intro compact">
-    <p class="eyebrow">API documentation</p>
-    <h1>Build on the foundations.</h1>
-    <p class="lede">Framework documentation, integration guides, and versioned API references.</p>
+  <section class="intro">
+    <p class="eyebrow">Developer resources</p>
+    <h1>
+      API <em>documentation.</em>
+    </h1>
+    <p class="lede">
+      Integration guides, examples, and versioned references for Folio’s Swift frameworks.
+    </p>
   </section>
-  <article class="project-card featured">
+  <article class="project-card reference">
+    <img class="project-art" src="/art/undo.svg" width="160" height="144" alt="" />
+    <p class="kind">Swift framework</p>
     <h2>UndoKit</h2>
-    <p>Durable undo and redo history for applications.</p>
+    <p>Persistent, branching undo and redo for Mac, iPhone, and iPad apps.</p>
     <div class="card-links">
       <a href="/documentation/undokit/">Latest documentation ({publication.latest}) →</a>
       <a href="https://github.com/Folio-Suite/UndoKit">Source ↗</a>
     </div>
-    <h3>Retained versions</h3>
-    <ul>
+    <div class="card-links">
+      <h3>Versioned guides</h3>
       {publication.versions.map((entry) => (
-        <li>
-          <a href={entry.basePath}>{entry.version}</a>
-        </li>
+        <a href={entry.basePath}>{entry.version}</a>
       ))}
-    </ul>
+    </div>
   </article>
 </Page>

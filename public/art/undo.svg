@@ -1,0 +1,28 @@
+<!-- SPDX-FileCopyrightText: 2026 the Folio Project -->
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+  <defs>
+    <linearGradient id="face" x2="0.8" y2="1">
+      <stop stop-color="#b4fff1"/><stop offset=".52" stop-color="#73e1fb"/><stop offset="1" stop-color="#6386fa"/>
+    </linearGradient>
+    <path id="turn" d="M70 15 15 57 70 95V70C104 68 127 79 138 113Q148 41 70 40Z"/>
+  </defs>
+  <ellipse cx="85" cy="128" rx="54" ry="5" fill="#8b86e8" opacity=".21"/>
+  <g transform="rotate(-10 80 72)" stroke="#292152" stroke-linejoin="round" stroke-width="3.5">
+    <use href="#turn" y="21" fill="#6453c9"/>
+    <use href="#turn" y="11" fill="#b095ff"/>
+    <path d="M15 57V78L70 116V86" fill="#9981f5"/>
+    <path d="M15 67 70 106" fill="none"/>
+    <use href="#turn" fill="url(#face)"/>
+    <path d="M19 57 70 55Q126 54 137 105Q121 65 68 68V90Z" fill="#6fa4fa" opacity=".6"/>
+    <path d="m26 57 39 28V66Q108 63 124 83" stroke="#7069dc" stroke-width="1.8" fill="none"/>
+    <path d="m31 55 32-25M78 47Q110 48 124 67" fill="none" stroke="#edfffb" stroke-linecap="round"/>
+  </g>
+  <g stroke-width="2.7" stroke-linecap="round">
+    <path d="m100 86 14 3m-19 5 10 3m-13 5 6 2" stroke="#7872d9"/>
+    <path d="M30 32 25 26M39 26 37 17M24 42 15 39" stroke="#6386d9"/>
+  </g>
+  <circle cx="134" cy="31" r="2.5" fill="#6260cf"/>
+  <g fill="#6553ca" transform="translate(113 19)"><path d="M0-16 Q1-1 12 0 Q1 1 0 16 Q-1 1-12 0 Q-1-1 0-16Z"/></g>
+  <g fill="#4586de" transform="translate(28 107) scale(.65)"><path d="M0-16 Q1-1 12 0 Q1 1 0 16 Q-1 1-12 0 Q-1-1 0-16Z"/></g>
+</svg>

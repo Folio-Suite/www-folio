@@ -2,22 +2,57 @@
 // SPDX-FileCopyrightText: 2026 the Folio Project
 // SPDX-License-Identifier: MIT
 import Page from '../layouts/Page.astro'
+const apps = [
+  {
+    name: 'Write',
+    art: 'write',
+    text: 'Draft a chapter, rearrange your manuscript, and keep the passages you haven’t found a home for yet.',
+  },
+  {
+    name: 'Research',
+    art: 'research',
+    text: 'Organize your sources and keep the material behind each citation close at hand.',
+  },
+  {
+    name: 'Composer',
+    art: 'composer',
+    text: 'Arrange the chapters, set the type, and lay out different editions of the same work.',
+  },
+]
 ---
 
-<Page title="About" description="Folio Suite develops native software for thoughtful work.">
-  <article class="prose">
-    <header class="intro compact">
-      <p class="eyebrow">Folio Suite</p>
-      <h1>Native tools. Shared foundations.</h1>
-    </header>
+<Page
+  title="About"
+  description="Folio Suite brings writing, research, and composition together on the Mac."
+>
+  <section class="intro">
+    <p class="eyebrow">About the suite</p>
+    <h1>
+      Inside <em>Folio.</em>
+    </h1>
+    <p class="lede">
+      We’re building three native Mac apps for people who work on long, complex documents.
+    </p>
+  </section>
+  <section class="apps" aria-label="Folio apps">
+    {apps.map((app) => (
+      <article>
+        <img src={`/art/${app.art}.svg`} width="160" height="144" alt="" />
+        <h2>{app.name}</h2>
+        <p>{app.text}</p>
+      </article>
+    ))}
+  </section>
+  <div class="suite-links">
     <p>
-      Folio brings together work on writing, research, and composition. Its reusable frameworks have
-      their own interfaces, documentation, and release histories.
+      Some of what we build is useful outside Folio, too.{' '}
+      <a href="/documentation/undokit/">UndoKit</a> gives Swift apps persistent undo and redo, so
+      you can reopen a document and pick up where you left off.
     </p>
     <p>
-      This is the development home: a place for <a href="/blog/">notes from the work</a>,{' '}
-      <a href="/documentation/">API documentation</a>, and links to the{' '}
-      <a href="https://github.com/Folio-Suite">source repositories</a>.
+      Explore the <a href="https://github.com/Folio-Suite/Folio">Folio source</a>, browse the{' '}
+      <a href="/documentation/">API documentation</a>, or follow along on the{' '}
+      <a href="/blog/">dev blog</a>.
     </p>
-  </article>
+  </div>
 </Page>
