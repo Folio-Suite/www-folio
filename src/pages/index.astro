@@ -2,7 +2,8 @@
 // SPDX-FileCopyrightText: 2026 the Folio Project
 // SPDX-License-Identifier: MIT
 import Page from '../layouts/Page.astro'
-import { publishedPosts, displayDate } from '../lib/blog'
+import PostList from '../components/PostList.astro'
+import { publishedPosts } from '../lib/blog'
 import publication from '../data/documentation.json'
 const posts = (await publishedPosts()).slice(0, 3)
 ---
@@ -11,49 +12,44 @@ const posts = (await publishedPosts()).slice(0, 3)
   title="Developer resources"
   description="Developer resources, project source, and notes from work on Folio Suite."
 >
-  <section class="intro" aria-labelledby="page-title">
-    <p class="eyebrow">
-      <span class="status-dot" aria-hidden="true"></span>Developer resources
-    </p>
-    <h1 id="page-title">Tools for thoughtful work.</h1>
-    <p class="lede">
-      Folio Suite is a collection of native software projects. Explore the source, documentation,
-      and development notes.
-    </p>
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Developer resources</p>
+      <h1 id="page-title">
+        Tools for <br />
+        <em>thoughtful</em> work.
+      </h1>
+      <p class="lede">
+        Explore the code, guides, and development notes behind Folio Suite’s native apps and Swift
+        frameworks.
+      </p>
+    </div>
+    <img src="/art/folio-landscape.svg" width="600" height="420" fetchpriority="high" alt="" />
   </section>
   <section class="projects" aria-label="Folio Suite projects">
-    <article class="project-card featured">
-      <div class="card-topline">
-        <span class="project-mark" aria-hidden="true">
-          ↶
-        </span>
-        <span class="kind">Library</span>
-      </div>
-      <h2>UndoKit</h2>
-      <p>Durable undo and redo history for applications.</p>
-      <p class="release-note">
-        <span class="release-pill">{publication.latest}</span>Latest documented release
-      </p>
+    <article class="project-card">
+      <img class="project-art" src="/art/undo.svg" width="160" height="144" alt="" />
+      <p class="kind">Swift framework</p>
+      <h2>
+        UndoKit <span class="version">{publication.latest}</span>
+      </h2>
+      <p>Persistent, branching undo and redo for Mac, iPhone, and iPad apps.</p>
       <div class="card-links">
-        <a href="/documentation/undokit/">Documentation →</a>
+        <a href="/documentation/undokit/">API docs →</a>
         <a href={`https://github.com/Folio-Suite/UndoKit/releases/tag/${publication.latest}`}>
-          Release notes ↗
+          Release ↗
         </a>
         <a href="https://github.com/Folio-Suite/UndoKit">Source ↗</a>
       </div>
     </article>
-    <article class="project-card">
-      <div class="card-topline">
-        <span class="project-mark folio-mark" aria-hidden="true">
-          F
-        </span>
-        <span class="kind">Project</span>
-      </div>
+    <article class="project-card suite">
+      <img class="project-art" src="/art/write.svg" width="160" height="144" alt="" />
+      <p class="kind">Mac apps</p>
       <h2>Folio</h2>
-      <p>Native tools for writing, research, and composition.</p>
+      <p>Write, research, and compose complex documents with three native Mac apps.</p>
       <div class="card-links">
-        <a href="https://github.com/Folio-Suite/Folio">Explore source ↗</a>
         <a href="/about/">About the suite →</a>
+        <a href="https://github.com/Folio-Suite/Folio">Source ↗</a>
       </div>
     </article>
   </section>
@@ -62,20 +58,6 @@ const posts = (await publishedPosts()).slice(0, 3)
       <h2 id="notes-title">Development notes</h2>
       <a href="/blog/">All posts →</a>
     </div>
-    {posts.length ? (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li>
-            <time datetime={post.data.pubDate.toISOString()}>{displayDate(post.data.pubDate)}</time>
-            <h3>
-              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            </h3>
-            <p>{post.data.description}</p>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="muted">Notes from the work on Folio Suite will appear here.</p>
-    )}
+    <PostList posts={posts} level="h3" />
   </section>
 </Page>

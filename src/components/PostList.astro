@@ -1,0 +1,31 @@
+---
+// SPDX-FileCopyrightText: 2026 the Folio Project
+// SPDX-License-Identifier: MIT
+import type { CollectionEntry } from 'astro:content'
+import { displayDate } from '../lib/blog'
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  level: 'h2' | 'h3'
+}
+const { posts, level: Heading } = Astro.props
+---
+
+{posts.length ? (
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString()}>{displayDate(post.data.pubDate)}</time>
+        <div>
+          <Heading>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </Heading>
+          <p>{post.data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>
+    Follow the <a href="/feed.xml">RSS feed</a> for future notes.
+  </p>
+)}

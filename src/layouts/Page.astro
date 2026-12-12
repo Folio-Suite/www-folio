@@ -8,6 +8,11 @@ interface Props {
 }
 const { title, description } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const navigation = [
+  ['/blog/', 'Dev blog'],
+  ['/documentation/', 'API docs'],
+  ['/about/', 'About'],
+]
 ---
 
 <!doctype html>
@@ -32,38 +37,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
       Skip to content
     </a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Folio Suite developer home">
-        Folio<span>Suite</span>
+      <a class="wordmark" href="/">
+        <img src="/favicon.svg" width="38" height="38" alt="" />
+        Folio Suite
       </a>
       <nav aria-label="Main navigation">
-        <a
-          href="/blog/"
-          aria-current={
-            Astro.url.pathname === '/blog/'
-              ? 'page'
-              : Astro.url.pathname.startsWith('/blog/')
-                ? 'location'
-                : undefined
-          }
-        >
-          Dev blog
+        {navigation.map(([href, label]) => (
+          <a
+            href={href}
+            aria-current={
+              Astro.url.pathname === href
+                ? 'page'
+                : Astro.url.pathname.startsWith(href)
+                  ? 'location'
+                  : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+        <a class="github" href="https://github.com/Folio-Suite">
+          GitHub <span aria-hidden="true">↗</span>
         </a>
-        <a
-          href="/documentation/"
-          aria-current={Astro.url.pathname === '/documentation/' ? 'page' : undefined}
-        >
-          API docs
-        </a>
-        <a href="https://github.com/Folio-Suite">GitHub ↗</a>
       </nav>
     </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
+      <span>© {new Date().getUTCFullYear()} the Folio Project</span>
       <a href="/about/">About Folio Suite</a>
-      <a href="/feed.xml">RSS feed</a>
-      <span>Developer resources</span>
+      <a href="/feed.xml">RSS feed ↗</a>
     </footer>
   </body>
 </html>

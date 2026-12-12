@@ -22,6 +22,30 @@ test('the static root, pages, navigation and mobile layout work without an appli
   expect(missing.status()).toBe(404)
 })
 
+test('illustrations load and pages fit narrow and wide screens', async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const route of [
+      '/',
+      '/about/',
+      '/documentation/',
+      '/blog/',
+      '/blog/developer-resources/',
+    ]) {
+      await page.goto(route)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      const main = page.getByRole('main')
+      for (const image of await main.locator('img').all()) {
+        await expect(image).toBeVisible()
+        expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      )
+    }
+  }
+})
+
 test('Markdown posts render with canonical metadata and drafts stay out of pages and feeds', async ({
   page,
   request,
