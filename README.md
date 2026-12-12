@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 A static Astro site for **foliosuite.dev**: repository-managed pages, a Markdown development blog, and versioned API documentation. Generated documentation is stored in permanent release assets, with only its lockfile and build tooling tracked here. All published files are generated into `dist/`. Hosting needs no application server, database, CMS, or paid platform.
 
-Use Node 24 and the pnpm version pinned in `package.json`:
+Use the latest Node.js LTS release and the pnpm version in `package.json`. Both GitHub workflows check for the latest LTS release on every run.
 
 ```sh
 pnpm install --frozen-lockfile
