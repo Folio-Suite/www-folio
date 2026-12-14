@@ -1,7 +1,21 @@
 {
   "schemaVersion": 2,
-  "latest": "1.0.0",
+  "latest": "1.0.1",
   "versions": [
+    {
+      "version": "1.0.1",
+      "basePath": "/UndoKit/versions/1.0.1/",
+      "sourceCommit": "8ce6dc30d2bf9ab0dc50e50941e7359078eee22e",
+      "releaseManifestSHA256": "076d75fbaf16be55ca04895f8abccdc4ef9d307e18812ae297fea25e5b73553e",
+      "sourceAsset": {
+        "url": "https://github.com/Folio-Suite/UndoKit/releases/download/1.0.1/UndoKit-1.0.1-documentation.tar.gz",
+        "sha256": "ceac7380f178a5f3aebb124a4f62ec020c511b97539cb4cb06a35a81232cafed"
+      },
+      "asset": {
+        "url": "https://github.com/Folio-Suite/www-folio/releases/download/undokit-docs-1.0.1-site-v1/UndoKit-1.0.1-website.tar.gz",
+        "sha256": "983e45726959283648055c781c64b7b32a5982fc1748ec94d399a813a43d6878"
+      }
+    },
     {
       "version": "1.0.0",
       "basePath": "/UndoKit/versions/1.0.0/",
